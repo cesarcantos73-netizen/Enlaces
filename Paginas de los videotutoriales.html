@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Índice de páginas publicadas</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:24px;color:#111}
+    header{margin-bottom:18px}
+    nav{background:#f4f4f4;padding:12px;border-radius:8px}
+    ul{margin:12px 0;padding-left:20px}
+    li{margin:6px 0}
+    .hint{font-size:0.9rem;color:#555}
+    footer{margin-top:28px;font-size:0.85rem;color:#666}
+    .btn{display:inline-block;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none}
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Páginas de los videotutoriales</h1>
+    <p class="hint"></p>
+  </header>
+
+  <nav aria-label="Índice principal">
+    <ol id="indexList">
+    </ol>
+  </nav>
+
+  <main>
+    <section id="manual" hidden>
+      <h2>Listado manual (ejemplo)</h2>
+      <ul>
+        <li><a href="pagina1.html">Página 1 - Presentación</a></li>
+        <li><a href="pagina2.html">Página 2 - Proyecto</a></li>
+        <li><a href="https://tusitio.com/otra-pagina">Página externa</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p></code>).</p>
+    <p></p>
+  </footer>
+
+  <script>
+    const pages = [
+      { title: '0. Apuntes HTML', url: '0-apuntes-html.html' },
+      
+      { title: '1. Introducción a HTML (1ª Página con Bloc de Notas)', url: '1-introduccion-html.html' },
+      { title: '2. Intro a VSCode, atributos y enlaces', url: '2-vscode-atributos-enlaces.html' },
+      { title: '3. Elementos de Bloque y de Línea', url: '3-bloque-linea.html' },
+      { title: '4. Párrafos', url: '4-parrafos.html' },
+      { title: '5. Etiqueta style, formato de texto y comentarios', url: '5-style-formato-comentarios.html' },
+      { title: '6.a Enlaces I', url: '6a-enlaces1.html' },
+      { title: '6.b Publicar nuestras páginas en GitHub', url: '6b-publicar-github.html' },
+      { title: '7. Enlaces II (Con publicación GitHub)', url: '7-enlaces2-github.html' },
+      { title: '8. Listas', url: '8-listas.html' },
+      { title: '9. Tablas', url: '9-tablas.html' },
+      { title: '10. Formularios I', url: '10-formularios1.html' },
+      { title: '11. Formularios II (Tipos de Inputs)', url: '11-formularios2.html' },
+      { title: '12. Formularios III (Atributos de formularios)', url: '12-formularios3.html' }
+    ];
+
+    const ol = document.getElementById('indexList');
+    pages.forEach((p, i) => {
+      const li = document.createElement('li');
+      // Cambia target a '_self' o '_blank' según prefieras
+      li.innerHTML = `<a href="${p.url}" title="Ir a ${p.title}">${i+1}. ${p.title}</a>`;
+      ol.appendChild(li);
+    });
+  </script>
+</body>
+</html>
